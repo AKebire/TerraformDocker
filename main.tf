@@ -2,6 +2,17 @@
 # ============================================================
 # 1. AWS PROVIDER
 # ============================================================
+# Terraform state is stored in this pre-existing S3 bucket.
+# Replace the bucket name with your globally unique bucket name.
+terraform {
+  backend "s3" {
+    bucket  = "my-first-bucket98885"
+    key     = "terraform.tfstate"
+    region  = "us-east-1"
+    encrypt = true
+  }
+}
+
 # The provider tells Terraform which cloud platform we want
 # to work with and which AWS region to use.
 #
